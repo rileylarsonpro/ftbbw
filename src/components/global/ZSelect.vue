@@ -39,7 +39,7 @@ export default {
   name: 'ZSelect',
   props: {
     modelValue: {
-      type: [Object, String] as PropType<any | null>,
+      type: [Object, String, Number] as PropType<any | null>,
       default: null
     },
     rules: {

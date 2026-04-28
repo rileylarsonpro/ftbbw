@@ -1,17 +1,48 @@
 ---
 import DefaultLayout from '../../layouts/DefaultLayout.astro';
-import usersHelper from '../../helpers/users.helper';
+import Button from '../../components/global/Button.astro';
+import ListList from '../../components/list/ListList.astro';
+import Prose from '../../components/blog/Prose.astro';
+import usersHelper from '../../queries/user.query';
+import listQuery from '../../queries/list.query';
+import { auth } from '../../utils/auth';
+
 const { username } = Astro.params;
 
 if (!username) {
   return Astro.redirect('/404');
 }
 
-let user = await usersHelper.findUserByUsername(username);
+const user = await usersHelper.findUserByUsername(username);
+
+const session = await auth.api.getSession({
+  headers: Astro.request.headers
+});
+
+const isLoggedInUser = session?.user.id === user?.id;
 
 if (!user) {
   return Astro.redirect('/404');
 }
+
+const listList = await listQuery.findListsByUserAndVisibility(
+  user.id,
+  isLoggedInUser
+);
 ---
 
-<DefaultLayout pageTitle={user.username} />
+<DefaultLayout pageTitle={user.username}>
+  {
+    isLoggedInUser && (
+      <Button slot="action" href="/list/create">
+        Add List
+      </Button>
+    )
+  }
+  {listList.length && 
+  (
+    <Prose><h2>Lists</h2></Prose>
+    <ListList lists={listList} />
+  ) 
+  }
+</DefaultLayout>

@@ -52,13 +52,25 @@ import background from '../assets/background.svg';
       <VueNavbar slot="fallback" />
     </Navbar>
     <main class="min-h-full mx-auto max-w-7xl px-2 lg:px-8">
-      {
-        pageTitle && (
-          <h1 class="py-8 text-center text-4xl md:text-5xl font-bold leading-tighter tracking-tighter font-heading">
-            {pageTitle}
-          </h1>
-        )
-      }
+ {
+  pageTitle && (
+    <div class="py-8 grid grid-cols-1 md:grid-cols-[1fr_2.5fr_1fr] items-center gap-2 md:gap-0">
+      
+      <div class="order-2 md:order-1 justify-self-start">
+      </div>
+
+      <h1 class="order-1 md:order-2 text-center text-4xl md:text-5xl font-bold leading-tighter tracking-tighter font-heading">
+        {pageTitle}
+      </h1>
+
+      <div class="order-3 md:order-3 justify-self-end">
+        <slot name="action" />
+      </div>
+
+    </div>
+  )
+}
+
       <slot />
     </main>
     <Footer />

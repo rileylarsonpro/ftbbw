@@ -25,7 +25,8 @@ export const fetchLocalImages = async () => {
 
 /** */
 export const findImage = async (
-  imagePath?: string | ImageMetadata | null
+  imagePath?: string | ImageMetadata | null,
+  tmdbSize: string = 'original'
 ): Promise<string | ImageMetadata | undefined | null> => {
   // Not string
   if (typeof imagePath !== 'string') {
@@ -33,12 +34,12 @@ export const findImage = async (
   }
 
   // Absolute paths
-  if (
-    imagePath.startsWith('http://') ||
-    imagePath.startsWith('https://') ||
-    imagePath.startsWith('/')
-  ) {
+  if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) {
     return imagePath;
+  }
+
+  if (imagePath.startsWith('/')) {
+    return `https://image.tmdb.org/t/p/${tmdbSize}/${imagePath}`;
   }
 
   // Relative paths or not "~/assets/"

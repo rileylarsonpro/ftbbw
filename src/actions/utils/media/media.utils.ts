@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import { defineAction } from 'astro:actions';
 import { z } from 'astro:schema';
-import mediaHelper from '../../../helpers/media.helper';
+import mediaQuery from '../../../queries/media.query';
 import { movie } from '../../../models/movie.model';
 import { series } from '../../../models/series.model';
 import { person } from '../../../models/person.model';
@@ -30,6 +30,16 @@ export const getMovieDetails = async (input: {
   return data;
 };
 
+export const getMovieImages = async (
+  movieId: string
+): Promise<TMDBMovieImagesResponse> => {
+  const response = await fetch(
+    `${process.env.TMDB_API_HOST}/movie/${movieId}/images?api_key=${process.env.TMDB_API_KEY}&language=en-US`
+  );
+  const data = await response.json();
+  return data;
+};
+
 export const getSeriesDetails = async (input: {
   seriesId: string;
   append?: string;
@@ -37,6 +47,16 @@ export const getSeriesDetails = async (input: {
   const { seriesId, append = '' } = input;
   const response = await fetch(
     `${process.env.TMDB_API_HOST}/tv/${seriesId}?api_key=${process.env.TMDB_API_KEY}&language=en-US${append}`
+  );
+  const data = await response.json();
+  return data;
+};
+
+export const getSeriesImages = async (
+  seriesId: string
+): Promise<TMDBMovieImagesResponse> => {
+  const response = await fetch(
+    `${process.env.TMDB_API_HOST}/tv/${seriesId}/images?api_key=${process.env.TMDB_API_KEY}&language=en-US`
   );
   const data = await response.json();
   return data;
@@ -54,8 +74,18 @@ export const getPersonDetails = async (input: {
   return data;
 };
 
+export const getPersonImages = async (
+  personId: string
+): Promise<TMDBPeopleProfilesResponse> => {
+  const response = await fetch(
+    `${process.env.TMDB_API_HOST}/person/${personId}/images?api_key=${process.env.TMDB_API_KEY}&language=en-US`
+  );
+  const data = await response.json();
+  return data;
+};
+
 export const findMovie = async (movieId: string) => {
-  let movieFound = await mediaHelper.findMovieById(movieId);
+  let movieFound = await mediaQuery.findMovieById(movieId);
   if (movieFound) {
     return movieFound;
   }
@@ -75,7 +105,7 @@ export const findMovie = async (movieId: string) => {
 };
 
 export const findSeries = async (seriesId: string) => {
-  let seriesFound = await mediaHelper.findSeriesById(seriesId);
+  let seriesFound = await mediaQuery.findSeriesById(seriesId);
   if (seriesFound) {
     return seriesFound;
   }
@@ -97,7 +127,7 @@ export const findSeries = async (seriesId: string) => {
 };
 
 export const findPerson = async (personId: string) => {
-  let personFound = await mediaHelper.findPersonById(personId);
+  let personFound = await mediaQuery.findPersonById(personId);
   if (personFound) {
     return personFound;
   }

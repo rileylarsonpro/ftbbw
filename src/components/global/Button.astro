@@ -1,0 +1,54 @@
+---
+const variants = {
+  primary: 'btn-primary',
+  secondary: 'btn-secondary',
+  tertiary: 'btn btn-tertiary',
+  link: 'cursor-pointer hover:text-primary'
+} as const;
+
+type Variant = keyof typeof variants;
+
+const {
+  variant = 'secondary',
+  target,
+  class: className = '',
+  type,
+  ...rest
+} = Astro.props as {
+  variant?: Variant;
+  target?: string;
+  class?: string;
+  type?: 'button' | 'submit' | 'reset';
+};
+
+const baseClass =
+  (variants[variant] || '') + (className ? ` ${className}` : '');
+---
+
+{
+  type === 'button' || type === 'submit' || type === 'reset' ? (
+    <button type={type} class={baseClass} {...rest}>
+      <slot name="prepend" />
+
+      <span>
+        <slot />
+      </span>
+
+      <slot name="append" />
+    </button>
+  ) : (
+    <a
+      class={baseClass}
+      {...(target ? { target, rel: 'noopener noreferrer' } : {})}
+      {...rest}
+    >
+      <slot name="prepend" />
+
+      <span>
+        <slot />
+      </span>
+
+      <slot name="append" />
+    </a>
+  )
+}

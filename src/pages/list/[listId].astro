@@ -1,0 +1,39 @@
+---
+import DefaultLayout from '../../layouts/DefaultLayout.astro';
+import Button from '../../components/global/Button.astro';
+import listQuery from '../../queries/list.query';
+import { auth } from '../../utils/auth';
+
+const { listId } = Astro.params;
+
+if (!listId) {
+  return Astro.redirect('/404');
+}
+
+const list = await listQuery.findListById(Number(listId));
+
+if (!list) {
+  return Astro.redirect('/404');
+}
+
+const session = await auth.api.getSession({
+  headers: Astro.request.headers
+});
+
+const isLoggedInUser = session?.user.id === list.createdByUserId;
+
+if (list.visibility == 'PRIVATE' && !isLoggedInUser) {
+  return Astro.redirect('/404');
+}
+---
+
+<DefaultLayout pageTitle={list.name}>
+  {
+    isLoggedInUser && (
+      <Button slot="action" href={`/list/edit/${listId}`}>
+        Edit List
+      </Button>
+    )
+  }
+  {JSON.stringify(list)}
+</DefaultLayout>

@@ -1,7 +1,7 @@
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { db } from './db';
-import userHelper from '../helpers/users.helper';
+import userHelper from '../queries/user.query';
 import 'dotenv/config';
 
 export const auth = betterAuth({

@@ -8,6 +8,20 @@
       "when": 1739831411920,
       "tag": "0000_chunky_iron_monger",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1776994971434,
+      "tag": "0001_normal_thunderbolts",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1777065805968,
+      "tag": "0002_fast_chamber",
+      "breakpoints": true
     }
   ]
 }
