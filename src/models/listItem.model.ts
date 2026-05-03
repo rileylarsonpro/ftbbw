@@ -37,6 +37,14 @@ export type ListItemWithMetricsAndMedia = ListItemWithMetrics & {
   media: MediaItem;
 };
 
-export const listItemRelations = relations(listItem, ({ many }) => ({
-  listItemMetrics: many(listItemMetric)
+export const listItemRelations = relations(listItem, ({ many, one }) => ({
+  listItemMetrics: many(listItemMetric),
+  list: one(list, {
+    fields: [listItem.listId],
+    references: [list.id]
+  }),
+  movie: one(movie, {
+    fields: [listItem.movieId],
+    references: [movie.id]
+  })
 }));

@@ -7,78 +7,68 @@ import usersHelper from '../../queries/user.query';
 import type { List } from '../../models/list.model';
 
 interface Props {
-  list: List;
+  list: List & {
+    listItems?: Array<{ movie?: { backdropPath?: string } }>;
+  };
 }
 
 const { list } = Astro.props;
-
 const user = await usersHelper.findUserByUserId(list.createdByUserId);
-
-const image = (await findImage(list.imgSrcPath)) as ImageMetadata | undefined;
-
+const imagePath = list.imgSrcPath || list.listItems?.[0]?.movie?.backdropPath;
+const image = imagePath ? await findImage(imagePath) : undefined;
 const link = getPermaLink(list.id, 'list');
 ---
 
 <article
-  class={`max-w-md mx-auto md:max-w-none grid gap-6 md:gap-8 intersect-once intersect-quarter motion-safe:md:intersect:animate-fade ${image ? 'md:grid-cols-2' : ''}`}
+  class="max-w-md mx-auto md:max-w-none grid gap-6 md:gap-8 md:grid-cols-2 intersect-once intersect-quarter motion-safe:md:intersect:animate-fade"
 >
-  {
-    image &&
-      (link ? (
-        <a class="relative block group" href={link ?? 'javascript:void(0)'}>
-          <div class="relative h-0 pb-[56.25%] md:pb-[75%] md:h-72 lg:pb-[56.25%] overflow-hidden bg-gray-400 bg-slate-700 rounded shadow-lg">
-            {image && (
-              <Image
-                src={image}
-                class="absolute inset-0 object-cover w-full h-full mb-6 rounded shadow-lg bg-gray-400 bg-slate-700"
-                widths={[400, 900]}
-                width={900}
-                sizes="(max-width: 900px) 400px, 900px"
-                alt={list.name}
-                aspectRatio="16:9"
-                loading="lazy"
-                decoding="async"
-              />
-            )}
+  <a class="relative block group" href={link ?? 'javascript:void(0)'}>
+    <div
+      class="relative h-0 pb-[56.25%] md:pb-[75%] md:h-72 lg:pb-[56.25%] overflow-hidden bg-slate-700 rounded shadow-lg border border-slate-600/50 flex items-center justify-center"
+    >
+      {
+        image ? (
+          <Image
+            src={image}
+            class="absolute inset-0 object-cover w-full h-full rounded shadow-lg bg-slate-700"
+            widths={[400, 900]}
+            width={900}
+            sizes="(max-width: 900px) 400px, 900px"
+            alt={list.name}
+            aspectRatio="16:9"
+            loading="lazy"
+            decoding="async"
+          />
+        ) : (
+          <div class="flex flex-col items-center gap-2">
+            <span class="text-slate-500 text-sm font-medium mt-12">
+              No Backdrop Available
+            </span>
           </div>
-        </a>
-      ) : (
-        <div class="relative h-0 pb-[56.25%] md:pb-[75%] md:h-72 lg:pb-[56.25%] overflow-hidden bg-gray-400 bg-slate-700 rounded shadow-lg">
-          {image && (
-            <Image
-              src={image}
-              class="absolute inset-0 object-cover w-full h-full mb-6 rounded shadow-lg bg-gray-400 bg-slate-700"
-              widths={[400, 900]}
-              width={900}
-              sizes="(max-width: 900px) 400px, 900px"
-              alt={list.name}
-              aspectRatio="16:9"
-              loading="lazy"
-              decoding="async"
-            />
-          )}
-        </div>
-      ))
-  }
+        )
+      }
+    </div>
+  </a>
+
   <div class="mt-2">
     <header>
       <div class="flex flex-col lg:flex-row lg:items-center gap-2 mb-1">
         <div class="flex gap-2">
           <img class="w-4" src={Clock.src} />
-          <time datetime={String(list.updatedAt)} class="inline-block"
+          <time
+            datetime={String(list.updatedAt)}
+            class="inline-block text-slate-400"
             >{getFormattedDate(new Date(list.updatedAt))}</time
           >
         </div>
-        <div>
-          {
-            user?.username && (
-              <>
-                <span class="hidden lg:inline">|</span>
-                <span>{user?.username}</span>
-              </>
-            )
-          }
-        </div>
+        {
+          user?.username && (
+            <div class="text-slate-400">
+              <span class="hidden lg:inline">|</span>
+              <span>{user?.username}</span>
+            </div>
+          )
+        }
       </div>
       <h2
         class="text-xl sm:text-2xl font-bold leading-tight mb-2 font-heading text-slate-300"
@@ -86,7 +76,7 @@ const link = getPermaLink(list.id, 'list');
         {
           link ? (
             <a
-              class="inline-block hover:text-primary hover:text-purple-300 transition ease-in duration-200"
+              class="inline-block hover:text-purple-300 transition ease-in duration-200"
               href={link}
             >
               {list.name}
@@ -100,9 +90,7 @@ const link = getPermaLink(list.id, 'list');
 
     {
       list.description && (
-        <p class="flex-grow text-muted text-slate-400 text-lg">
-          {list.description}
-        </p>
+        <p class="flex-grow text-slate-400 text-lg">{list.description}</p>
       )
     }
   </div>

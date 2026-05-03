@@ -3,6 +3,8 @@ import * as t from 'drizzle-orm/sqlite-core';
 import { listItemType, timestamps } from './column.helpers';
 import type { AnySQLiteColumn } from 'drizzle-orm/sqlite-core';
 import { user } from './auth.model';
+import { listItem } from './listItem.model';
+import { relations } from 'drizzle-orm';
 
 export const list = sqliteTable('lists', {
   id: t.int().primaryKey({ autoIncrement: true }),
@@ -28,3 +30,7 @@ export const list = sqliteTable('lists', {
 });
 
 export type List = typeof list.$inferSelect;
+
+export const listRelations = relations(list, ({ many }) => ({
+  listItems: many(listItem)
+}));

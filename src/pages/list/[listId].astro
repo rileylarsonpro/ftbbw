@@ -3,6 +3,7 @@ import DefaultLayout from '../../layouts/DefaultLayout.astro';
 import Button from '../../components/global/Button.astro';
 import listQuery from '../../queries/list.query';
 import { auth } from '../../utils/auth';
+import Prose from '../../components/blog/Prose.astro';
 
 const { listId } = Astro.params;
 
@@ -25,6 +26,7 @@ const isLoggedInUser = session?.user.id === list.createdByUserId;
 if (list.visibility == 'PRIVATE' && !isLoggedInUser) {
   return Astro.redirect('/404');
 }
+const listItems = await listQuery.findListItemsByListId(Number(listId));
 ---
 
 <DefaultLayout pageTitle={list.name}>
@@ -35,5 +37,64 @@ if (list.visibility == 'PRIVATE' && !isLoggedInUser) {
       </Button>
     )
   }
-  {JSON.stringify(list)}
+  <Prose>
+    {list.description && <p class="mb-4">{list.description}</p>}
+  </Prose>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {
+      listItems.map((listItem, index) => {
+        const media = listItem.media;
+        if (!media) return null;
+
+        const imagePath =
+          'posterPath' in media
+            ? media.posterPath
+            : 'profilePath' in media
+              ? media.profilePath
+              : null;
+
+        const title =
+          'title' in media
+            ? media.title
+            : 'name' in media
+              ? media.name
+              : 'Media Item';
+
+        return (
+          <div class="relative flex items-center p-3 bg-slate-800/50 rounded-lg border border-slate-700 group">
+            {/* Ranking Number Badge */}
+            <div class="absolute -top-2 -left-2 w-8 h-8 flex items-center justify-center bg-purple-600 text-white font-bold rounded-full shadow-lg z-10 text-sm">
+              {index + 1}
+            </div>
+
+            <div class="relative flex-shrink-0">
+              <img
+                src={
+                  imagePath
+                    ? `https://image.tmdb.org/t/p/w154${imagePath}`
+                    : '/assets/img/no-poster.svg'
+                }
+                alt={title}
+                class="w-20 h-28 object-cover rounded-md shadow-md"
+              />
+            </div>
+
+            <div class="ml-4 flex-grow">
+              <h3 class="text-slate-200 font-semibold line-clamp-2 group-hover:text-purple-300 transition-colors">
+                {title}
+              </h3>
+              {'year' in media && media.year && (
+                <p class="text-slate-400 text-sm mt-1">{media.year}</p>
+              )}
+              {listItem.note && (
+                <p class="text-slate-500 text-xs italic mt-2 line-clamp-2">
+                  "{listItem.note}"
+                </p>
+              )}
+            </div>
+          </div>
+        );
+      })
+    }
+  </div>
 </DefaultLayout>

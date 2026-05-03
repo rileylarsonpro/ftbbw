@@ -9,7 +9,7 @@
           :placeholder="placeholder"
           @update:modelValue="update"
         />
-        <div>({{ calculateScore(item) }})</div>
+        <div v-if="isAdvanced">({{ calculateScore(item) }})</div>
       </div>
       <!-- <ZInput
         isTextarea
@@ -41,7 +41,7 @@
   </div>
   <div class="flex gap-3 mt-6">
     <ZButton @click.prevent="addItem">+ Add Item</ZButton>
-    <ZButton @click.prevent="sortItems">Sort</ZButton>
+    <ZButton v-if="isAdvanced" @click.prevent="sortItems">Sort</ZButton>
   </div>
 </template>
 

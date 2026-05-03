@@ -34,48 +34,13 @@ if (list.visibility == 'PRIVATE' && !isLoggedInUser) {
 const listMetrics = await listQuery.findListMetricsByListId(Number(listId));
 
 const listItems = await listQuery.findListItemsByListId(Number(listId));
-
-const hydratedListItems = await Promise.all(
-  listItems.map(async (item) => {
-    let media = null;
-
-    if (item.movieId) {
-      media = await findMovie(item.movieId);
-      return {
-        ...item,
-        media: { ...media, media_type: 'movie' }
-      };
-    }
-
-    if (item.seriesId) {
-      media = await findSeries(item.seriesId);
-      return {
-        ...item,
-        media: { ...media, media_type: 'tv' }
-      };
-    }
-
-    if (item.personId) {
-      media = await findPerson(item.personId);
-      return {
-        ...item,
-        media: { ...media, media_type: 'person' }
-      };
-    }
-
-    return {
-      ...item,
-      media: null
-    };
-  })
-);
 ---
 
 <DefaultLayout pageTitle={`Edit ${list.name}`}>
   <CreateEditList
     client:only
     list={list}
-    listItems={hydratedListItems}
+    listItems={listItems}
     listMetrics={listMetrics}
   />
 </DefaultLayout>

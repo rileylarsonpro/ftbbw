@@ -2,7 +2,6 @@
 import DefaultLayout from '../../layouts/DefaultLayout.astro';
 import Button from '../../components/global/Button.astro';
 import ListList from '../../components/list/ListList.astro';
-import Prose from '../../components/blog/Prose.astro';
 import usersHelper from '../../queries/user.query';
 import listQuery from '../../queries/list.query';
 import { auth } from '../../utils/auth';
@@ -29,6 +28,18 @@ const listList = await listQuery.findListsByUserAndVisibility(
   user.id,
   isLoggedInUser
 );
+
+const listsWithBackdrops = listList.map((list) => {
+  const firstItemMovie = list.listItems[0]?.movie;
+
+  return {
+    ...list,
+    imgSrcPath:
+      list.imgSrcPath ??
+      firstItemMovie?.backdropPath ??
+      '~/assets/img/no-poster.svg'
+  };
+});
 ---
 
 <DefaultLayout pageTitle={user.username}>
@@ -39,10 +50,5 @@ const listList = await listQuery.findListsByUserAndVisibility(
       </Button>
     )
   }
-  {listList.length && 
-  (
-    <Prose><h2>Lists</h2></Prose>
-    <ListList lists={listList} />
-  ) 
-  }
+  {listList.length && <ListList lists={listsWithBackdrops} />}
 </DefaultLayout>
