@@ -9,6 +9,10 @@ import * as podcastGuestSchema from '../models/podcastGuest.model';
 import * as questionSchema from '../models/question.model';
 import * as questionnaireSchema from '../models/questionnaire.model';
 import * as seriesSchema from '../models/series.model';
+import * as listSchema from '../models/list.model';
+import * as listItemSchema from '../models/listItem.model';
+import * as listMetricSchema from '../models/listMetric.model';
+import * as listItemMetricSchema from '../models/listItemMetric.model';
 
 export const db = drizzle({
   connection:
@@ -24,7 +28,11 @@ export const db = drizzle({
     ...podcastGuestSchema,
     ...questionSchema,
     ...questionnaireSchema,
-    ...seriesSchema
+    ...seriesSchema,
+    ...listSchema,
+    ...listItemSchema,
+    ...listMetricSchema,
+    ...listItemMetricSchema
   }
 });
 

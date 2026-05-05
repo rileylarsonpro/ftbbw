@@ -16,3 +16,7 @@ export const answerType = {
     .$type<'MOVIE' | 'PERSON' | 'TV_SERIES' | 'TEXT' | 'MULTI'>()
     .default('MOVIE')
 };
+
+export const listItemType = {
+  listItemType: answerType.answerType
+};

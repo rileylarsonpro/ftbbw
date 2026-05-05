@@ -1,0 +1,20 @@
+---
+import ListPreview from './ListPreview.astro';
+import type { List } from '../../models/list.model';
+
+interface Props {
+  lists: List[];
+}
+
+const { lists } = Astro.props;
+---
+
+<ul>
+  {
+    lists.map((list) => (
+      <li class="mb-12 md:mb-20">
+        <ListPreview list={list} />
+      </li>
+    ))
+  }
+</ul>

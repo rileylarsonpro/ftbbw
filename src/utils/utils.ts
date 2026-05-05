@@ -8,7 +8,10 @@ export const formatter: Intl.DateTimeFormat = new Intl.DateTimeFormat('en', {
 export const getFormattedDate = (date: Date): string =>
   date ? formatter.format(date) : '';
 
-export const getPermaLink = (slug = '', type = 'page'): string => {
+export const getPermaLink = (
+  slug: string | number = '',
+  type = 'page'
+): string => {
   let permalink: string;
 
   switch (type) {
@@ -20,6 +23,9 @@ export const getPermaLink = (slug = '', type = 'page'): string => {
       break;
     case 'category':
       permalink = `/blog/category/${slug}`;
+      break;
+    case 'list':
+      permalink = `/list/${slug}`;
       break;
     default:
       permalink = '/';

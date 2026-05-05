@@ -1,6 +1,6 @@
 ---
 import DefaultLayout from '../../../layouts/DefaultLayout.astro';
-import questionnaireHelper from '../../../helpers/questionnaire.helper';
+import questionnaireQuery from '../../../queries/questionnaire.query';
 import AnswerQuestionnaire from '../../../components/questionnaire/AnswerQuestionnaire.vue';
 import {
   findMovie,
@@ -13,7 +13,7 @@ if (!questionnaireId) {
   return Astro.redirect('/404');
 }
 
-let questionnaire = await questionnaireHelper.findQuestionnaireById(
+let questionnaire = await questionnaireQuery.findQuestionnaireById(
   parseInt(questionnaireId)
 );
 
@@ -21,11 +21,11 @@ if (!questionnaire) {
   return Astro.redirect('/404');
 }
 
-let questions = await questionnaireHelper.findManyQuestionnaireQuestions(
+let questions = await questionnaireQuery.findManyQuestionnaireQuestions(
   parseInt(questionnaireId)
 );
 
-let answers = await questionnaireHelper.findQuestionnaireAnswers(
+let answers = await questionnaireQuery.findQuestionnaireAnswers(
   parseInt(questionnaireId),
   Astro.locals.user?.id as string
 );

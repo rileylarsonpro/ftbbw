@@ -11,7 +11,7 @@ import {
   handleBadRequestError
 } from '../action.helper';
 import type { ActionAPIContext } from 'astro:actions';
-import questionnaireHelper from '../../../helpers/questionnaire.helper';
+import questionnaireQuery from '../../../queries/questionnaire.query';
 import { findMovie, findPerson, findSeries } from '../media/media.utils';
 
 export const createQuestionnaire = async (
@@ -78,14 +78,14 @@ export const answerQuestionnaire = async (
 
   const { questionnaireId, answers } = input;
   const questionnaire =
-    await questionnaireHelper.findQuestionnaireById(questionnaireId);
+    await questionnaireQuery.findQuestionnaireById(questionnaireId);
 
   if (!questionnaire) {
     return handleBadRequestError('No questionnaire found with that Id');
   }
 
   const questions =
-    await questionnaireHelper.findManyQuestionnaireQuestions(questionnaireId);
+    await questionnaireQuery.findManyQuestionnaireQuestions(questionnaireId);
 
   if (!questions.length) {
     return handleBadRequestError('No questions found');
@@ -102,7 +102,7 @@ export const answerQuestionnaire = async (
       );
     // Add new answers
     answers.forEach(async (row, rowIndex) => {
-      let question = await questionnaireHelper.findQuestionById(
+      let question = await questionnaireQuery.findQuestionById(
         questions[rowIndex].id
       );
       row

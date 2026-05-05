@@ -123,7 +123,9 @@ export default {
   name: 'MediaSearch',
   props: {
     modelValue: {
-      type: Object as PropType<null | TMDBSearchResult | SimpleMedia>,
+      type: Object as PropType<
+        null | TMDBSearchResult | SimpleMedia | MediaItem
+      >,
       default: null
     },
     searchType: {

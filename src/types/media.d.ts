@@ -163,3 +163,36 @@ interface TMDBPersonDetails {
     instagram_id?: string;
   };
 }
+
+interface TMDBMediaImage {
+  aspect_ratio: number;
+  height: number;
+  width: number;
+  file_path: string;
+  iso_639_1: string | null;
+  vote_average: number;
+  vote_count: number;
+}
+
+interface TMDBMovieImagesResponse {
+  id: number;
+  backdrops: MediaImage[];
+  logos: MediaImage[];
+  posters: MediaImage[];
+}
+
+interface TMDBPeopleProfilesResponse {
+  id: number;
+  profiles: MediaImage[];
+}
+
+interface MediaItem {
+  media_type: TMDBMediaType;
+  id: string;
+  updatedAt: string;
+  createdAt: string;
+  title: string;
+  year: string;
+  posterPath: string | null;
+  backdropPath: string | null;
+}

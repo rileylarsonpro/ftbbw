@@ -15,6 +15,8 @@ export const user = sqliteTable('users', {
   updatedAt: t.integer({ mode: 'timestamp' }).notNull()
 });
 
+export type User = typeof user.$inferSelect;
+
 export const session = sqliteTable('session', {
   id: t.text().primaryKey(),
   expiresAt: t.integer({ mode: 'timestamp' }).notNull(),
